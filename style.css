@@ -1,0 +1,5 @@
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f3f6f8;color:#17242d;line-height:1.6}
+header{background:#14466b;color:#fff;padding:24px}
+main{max-width:640px;margin:24px auto;padding:0 20px}
+li{background:#fff;margin-bottom:8px;padding:8px 12px;border:1px solid #cfdae2}
+.warn{border-left:5px solid #b3541e;padding-left:12px;font-weight:600}
