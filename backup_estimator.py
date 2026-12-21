@@ -23,6 +23,8 @@ for i in range(1, count + 1):
 
 storage_gb = ask_positive("Available storage in GB: ")
 speed = ask_positive("Speed in Mbps: ")
+copies = ask_positive("Number of backup copies: ", whole=True)
+total_mb = total_mb * copies
 
 storage_mb = storage_gb * 1024
 seconds = total_mb * 8 / speed
@@ -32,5 +34,8 @@ print(f"Estimated time: {seconds:.2f} seconds")
 
 if total_mb <= storage_mb:
     print("The backup fits.")
+    free_mb = storage_mb - total_mb
+    if free_mb < storage_mb * 0.10:
+        print(f"Warning: low space. Only {free_mb:.2f} MB will be left.")
 else:
     print(f"The backup does NOT fit. You need {total_mb - storage_mb:.2f} MB more.")
